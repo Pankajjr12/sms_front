@@ -1,0 +1,59 @@
+.dashboard-container {
+  padding: 20px;
+
+  select {
+    padding: 8px;
+    font-size: 17px;
+    border: 1px solid #f0f0f0;
+    border-radius: 5px;
+    margin: 0px 10px;
+  }
+
+  h1,
+  h2 {
+    text-align: center;
+  }
+
+  ngx-charts-bar-vertical,
+  ngx-charts-pie-chart {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+  }
+
+  // Responsive Chart View
+  ::ng-deep svg {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    padding: 10px;
+
+    select {
+      width: 100%;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    div[style*="margin-bottom"] {
+      margin-bottom: 20px !important;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+    }
+  }
+}

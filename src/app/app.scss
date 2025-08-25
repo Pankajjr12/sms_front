@@ -1,0 +1,143 @@
+.dashboard_layout {
+  display: flex;
+  height: 100vh;
+  background: #f4f6f8;
+
+  /* Sidebar */
+  .sidebar {
+    background: linear-gradient(135deg, #1c1e21, #3a3f44);
+    color: #f1f1f1;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 200px;
+    transition: width 0.3s ease;
+    box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 150;
+    padding: 24px 12px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    cursor: pointer;
+
+    &.collapsed {
+      width: 60px;
+
+      .sms {
+        display: none;
+      }
+
+      .nav-links span:not(.material-icons) {
+        display: none;
+      }
+
+      .nav-links .material-icons {
+        margin-right: 0;
+        text-align: center;
+        width: 100%;
+      }
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: #f1f1f1;
+      cursor: pointer;
+      font-size: 22px;
+      align-self: flex-end;
+      margin-bottom: 10px;
+      padding: 4px;
+    }
+
+    .sms {
+      font-size: 26px;
+      font-weight: bold;
+      color: #17a2b8;
+      margin: 0 0 10px 5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      li {
+        a {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 14px;
+          border-radius: 6px;
+          color: #f1f1f1;
+          font-size: 0.95rem;
+          text-decoration: none;
+          transition: background 0.3s ease;
+
+          &:hover {
+            background-color: #444;
+            color: #17a2b8;
+          }
+
+          .material-icons {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+
+  /* Main Content */
+  .main-content {
+    flex-grow: 1;
+    margin-left: 200px;
+    padding: 24px 32px;
+    transition: margin-left 0.3s ease, padding 0.3s ease;
+
+    &.expanded {
+      margin-left: 60px;
+    }
+  }
+}
+
+/* ---------------- Responsive Tweaks ---------------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .main-content {
+    padding: 20px 24px;
+  }
+}
+
+/* Mobile — sidebar stays fixed, content can slide behind */
+@media (max-width: 768px) {
+  .dashboard_layout {
+    .sidebar {
+      width: 200px;
+
+      &.collapsed {
+        width: 60px;
+      }
+    }
+
+    .main-content {
+      margin-left: 200px;
+      padding: 18px;
+
+      &.expanded {
+        margin-left: 60px;
+      }
+    }
+  }
+}
+
+/* Very Small Screens */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 14px;
+  }
+}
